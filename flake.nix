@@ -61,6 +61,10 @@
       url = "path:./overlays/officecli";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    rea-overlay = {
+      url = "path:./overlays/rea";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     herdr-nix = {
       url = "github:herdrdev/herdr-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -93,6 +97,7 @@
       wrangler-overlay,
       browser-harness-overlay,
       officecli-overlay,
+      rea-overlay,
       brew-nix,
       home-manager,
       nix-darwin,
@@ -116,6 +121,7 @@
         wrangler-overlay.overlays.default
         browser-harness-overlay.overlays.default
         officecli-overlay.overlays.default
+        rea-overlay.overlays.default
         brew-nix.overlays.default
       ];
       hostIdentities = my_secrets.lib.my.hosts;

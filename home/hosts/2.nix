@@ -22,6 +22,11 @@
   my.tools.copilot.enable = true;
   my.tools.herdr.enable = true;
   my.tools.antigravity.enable = true;
+  my.tools.opentelemetry.enable = true;
+  my.lang.lean.enable = true;
+  my.tools.rea.enable = true;
+  my.tools.rea.ghidra = true;
+  my.tools.pi.enable = true;
 
   home.packages = with pkgs; [
     wl-clipboard
@@ -35,6 +40,10 @@
     bitwarden-cli
     imagemagick
     git-crypt
+    wrangler
+    openssl.out
+    openssl.dev
+    ipatool
   ];
   programs.sioyek = {
     enable = true;

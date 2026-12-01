@@ -30,6 +30,23 @@ let
   vimtexViewMethod = if pkgs.stdenv.hostPlatform.isDarwin then "skim" else "sioyek";
   pythonDebugpy = pkgs.python3.withPackages (ps: [ ps.debugpy ]);
 
+  # VimTeX returns a byte offset; use a byte offset for the end of the edit too.
+  cmp-vimtex-byte-offset = pkgs.vimPlugins.cmp-vimtex.overrideAttrs (old: {
+    postPatch = (old.postPatch or "") + ''
+      substituteInPlace lua/cmp_vimtex/source.lua \
+        --replace-fail 'character = params.context.cursor.character,' \
+        'character = params.context.cursor.col - 1,'
+    '';
+  });
+
+  # Keep the generic LaTeX environment body outside LuaSnip's generated ranges.
+  friendly-snippets-safe-begin = pkgs.vimPlugins.friendly-snippets.overrideAttrs (old: {
+    postPatch = (old.postPatch or "") + ''
+      substituteInPlace snippets/latex/latex-snippets.json \
+        --replace-fail '\t''${1/(enumerate|itemize|list)|(description)|(.*)/''${1:+\\item }''${2:+\\item[] }''${3:+}/}$0' '\t$0'
+    '';
+  });
+
   fusen-nvim = pkgs.vimUtils.buildVimPlugin {
     pname = "fusen.nvim";
     version = "ff57476e167dd5437b6030616b7257e2a3b0619f";
@@ -273,7 +290,7 @@ in
       blink-cmp
       blink-compat
       luasnip
-      friendly-snippets
+      friendly-snippets-safe-begin
       lspkind-nvim
       bufferline-nvim
       tokyonight-nvim
@@ -313,7 +330,7 @@ in
     ]
     ++ lib.optionals enabledLang.latex.enable [
       vimtex
-      cmp-vimtex
+      cmp-vimtex-byte-offset
       nabla-nvim
     ]
     ++ lib.optionals enabledLang.lean.enable [ lean-nvim ]

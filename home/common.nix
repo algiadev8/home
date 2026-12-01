@@ -40,6 +40,8 @@ in
     ./tools/scrapling.nix
     ./tools/copilot-cli.nix
     ./tools/officecli.nix
+    ./tools/rea.nix
+    ./tools/pi.nix
     ./tools/opentelemetry-collector.nix
   ];
 

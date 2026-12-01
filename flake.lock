@@ -397,6 +397,25 @@
     "npm-cli_2": {
       "inputs": {
         "nixpkgs": [
+          "rea-overlay",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "path": "../npm-cli",
+        "type": "path"
+      },
+      "original": {
+        "path": "../npm-cli",
+        "type": "path"
+      },
+      "parent": [
+        "rea-overlay"
+      ]
+    },
+    "npm-cli_3": {
+      "inputs": {
+        "nixpkgs": [
           "wrangler-overlay",
           "nixpkgs"
         ]
@@ -529,6 +548,23 @@
         "type": "github"
       }
     },
+    "rea-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "npm-cli": "npm-cli_2"
+      },
+      "locked": {
+        "path": "./overlays/rea",
+        "type": "path"
+      },
+      "original": {
+        "path": "./overlays/rea",
+        "type": "path"
+      },
+      "parent": []
+    },
     "root": {
       "inputs": {
         "agent-skills": "agent-skills",
@@ -545,6 +581,7 @@
         "officecli-overlay": "officecli-overlay",
         "playwright-overlay": "playwright-overlay",
         "ppt-master": "ppt-master",
+        "rea-overlay": "rea-overlay",
         "rust-overlay": "rust-overlay",
         "sops-nix": "sops-nix",
         "statix": "statix",
@@ -694,7 +731,7 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "npm-cli": "npm-cli_2"
+        "npm-cli": "npm-cli_3"
       },
       "locked": {
         "path": "./overlays/wrangler",
