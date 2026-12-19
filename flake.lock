@@ -26,11 +26,11 @@
     "brew-api": {
       "flake": false,
       "locked": {
-        "lastModified": 1797552727,
-        "narHash": "sha256-b1ieJPQ+ANAJQFyhQ+OhInfRPf7uLgCug1ZE0J+kW44=",
+        "lastModified": 1797645304,
+        "narHash": "sha256-Yc36v37XOelaYCgjKwTBjCGXGXgOAtbXoL52qdWC7IM=",
         "owner": "BatteredBunny",
         "repo": "brew-api",
-        "rev": "80c569e368b5aaa7fb7b195654f84422864e7b2b",
+        "rev": "2a09be081dd2f56a930ca577fc79461e37c6ceac",
         "type": "github"
       },
       "original": {
@@ -595,11 +595,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797495327,
-        "narHash": "sha256-iaVY4RPGul5aSYu0UtdPH+7OBt6kWplOWlSSPeeyqc0=",
+        "lastModified": 1797580610,
+        "narHash": "sha256-yTvztENzFoHl44aZNdsOdNxVQ5RQfOhcO7C7+hGAviA=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "d7247da512f137bc56f529511a0fea50ec0b37b3",
+        "rev": "7fa794cf6ea35b7d64455be9972fdd967d5748d5",
         "type": "github"
       },
       "original": {
